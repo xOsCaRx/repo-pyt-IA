@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Asistente de gestión de proyectos</title>
+<h1>Asistente de gestión de proyectos</h1>
+<label>Proyecto <input id="p" value="PRJ-001"></label><br>
+<label>Pregunta <input id="q" size="60" placeholder="¿Cuál es el avance?"></label>
+<button onclick="preguntar()">Preguntar</button>
+<pre id="r"></pre>
+<script>
+async function preguntar() {
+  const q = encodeURIComponent(document.getElementById("q").value);
+  const r = await fetch("/preguntar?texto=" + q + "&proyecto_id=" + encodeURIComponent(document.getElementById("p").value));
+  document.getElementById("r").textContent = JSON.stringify(await r.json(), null, 2);
+}
+</script>
